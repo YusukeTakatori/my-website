@@ -1,0 +1,1630 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="showroom">
+  <title>神奈川工科大学 工学部 電気電子情報工学科 | 未来を切り拓く技術を、ものづくりの感動から。</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Showroom core tokens */
+      --background: #fbfbfd;
+      --surface-container-low: #f5f5f7;
+      --surface-container: #e8e8ed;
+      --surface-container-high: #dcdce1;
+      --surface-white: #ffffff;
+
+      --on-surface: #1d1d1f;
+      --on-surface-variant: #6e6e73;
+
+      --outline: #d2d2d7;
+      --outline-variant: #e5e5ea;
+
+      --primary: #006bd6;
+      --primary-hover: #0058b0;
+      --on-primary: #ffffff;
+      --primary-container: #e8f1fd;
+      --on-primary-container: #0058b0;
+      --secondary: #bf4800;
+      --tertiary: #1d1d1f;
+      --error: #d70015;
+      --on-error: #ffffff;
+
+      --data-1: #006bd6;
+      --data-2: #bf4800;
+      --data-3: #248a3d;
+      --data-4: #8944ab;
+      --data-context: #aeaeb2;
+
+      --font-headline: 'Noto Sans JP', 'Inter Tight', sans-serif;
+      --font-body: 'Noto Sans JP', 'Inter', sans-serif;
+      --font-label: 'Noto Sans JP', 'Inter', sans-serif;
+      --font-figure: 'Inter Tight', 'Noto Sans JP', sans-serif;
+
+      --rounded: 9999px;
+      --rounded-md: 0.75rem;
+      --rounded-lg: 1.25rem;
+      --rounded-full: 9999px;
+
+      --headline-tracking: -0.02em;
+      --figure-tracking: -0.03em;
+      --tile-shadow-hover: 0 8px 28px rgb(0 0 0 / 0.08);
+      --focus-ring: 0 0 0 3px rgb(0 107 214 / 0.28);
+      --chevron: " \203A";
+
+      /* 2. Shared semantic, type, spacing, motion tokens */
+      --positive: #248a3d;
+      --warning: #bf4800;
+      --focus: var(--primary);
+
+      --display-size: clamp(2rem, 1.35rem + 2.8vw, 3.35rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.5vw, 2.25rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.0625rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      --radius-img: 14px;
+      --radius-bar: 6px;
+
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding-inline: var(--space-lg);
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Top bar (static header per base reset) */
+    .site-header {
+      background: var(--background);
+      padding-block: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .brand-mark {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .brand-univ {
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      letter-spacing: 0;
+    }
+    .brand-dept {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      color: var(--on-surface);
+      letter-spacing: var(--headline-tracking);
+      line-height: 1.2;
+    }
+    .nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      font-size: var(--label-size);
+      font-weight: 500;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+    .nav-pill:hover {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+
+    /* Section bands (Showroom treatment #4) */
+    .band {
+      padding-block: var(--space-2xl);
+      background-color: var(--background);
+    }
+    .band.alt {
+      background-color: var(--surface-container-low);
+    }
+    .band.alt .tile {
+      background-color: var(--background);
+    }
+    .band.alt .tile .tile-inner {
+      background-color: var(--surface-container-low);
+    }
+
+    /* Centered headline stack (Showroom treatment #1) */
+    .headline-stack {
+      text-align: center;
+      padding-bottom: var(--space-xl);
+      max-width: 780px;
+      margin-inline: auto;
+    }
+    .eyebrow {
+      display: inline-block;
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0;
+      text-transform: none;
+      margin-bottom: var(--space-sm);
+    }
+    .headline-stack h1,
+    .headline-stack h2 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      letter-spacing: var(--headline-tracking);
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .headline-stack h1 {
+      font-size: var(--display-size);
+    }
+    .headline-stack h2 {
+      font-size: var(--headline-size);
+    }
+    .headline-stack .lede {
+      color: var(--on-surface-variant);
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      line-height: 1.5;
+      max-width: 48ch;
+      margin: var(--space-md) auto 0;
+    }
+
+    /* Pill action & chevron link (Showroom treatment #3) */
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-xl);
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border: 0;
+      border-radius: var(--rounded);
+      font-size: var(--body-size);
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+    }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      border: 0;
+      border-radius: var(--rounded);
+      font-size: var(--label-size);
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+    .btn-secondary:hover {
+      background-color: var(--surface-container-high);
+    }
+    .link-more {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding-inline: var(--space-sm);
+      color: var(--primary);
+      font-weight: 500;
+      text-decoration: none;
+    }
+    .link-more:hover {
+      text-decoration: underline;
+    }
+    .link-more::after {
+      content: var(--chevron);
+      margin-left: var(--space-xs);
+    }
+
+    /* Borderless rounded tiles (Showroom treatment #2) */
+    .tile {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      border: 0;
+      transition: box-shadow var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+    .tile.interactive {
+      cursor: pointer;
+    }
+    .tile.interactive:hover {
+      box-shadow: var(--tile-shadow-hover);
+      transform: translateY(-2px);
+    }
+    .tile.figure {
+      text-align: center;
+      padding: var(--space-xl) var(--space-lg);
+    }
+    .tile.figure .fig-label {
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .tile.figure .fig-value {
+      font-family: var(--font-figure);
+      font-size: clamp(2.25rem, 1.8rem + 1.8vw, 3.25rem);
+      font-weight: 700;
+      letter-spacing: var(--figure-tracking);
+      line-height: 1.05;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+    .tile.figure .fig-unit {
+      font-size: 0.48em;
+      font-weight: 600;
+      margin-left: var(--space-xs);
+    }
+    .tile.figure .fig-caption {
+      margin-top: var(--space-sm);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+    }
+
+    /* Media frames for img/ assets */
+    .media-frame {
+      position: relative;
+      width: 100%;
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+      background-color: var(--surface-container);
+    }
+    .media-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+    }
+    .media-frame.ratio-wide img {
+      aspect-ratio: 16 / 9;
+    }
+    .media-frame.ratio-4x3 img {
+      aspect-ratio: 4 / 3;
+    }
+    .img-fallback {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 220px;
+      padding: var(--space-xl);
+      text-align: center;
+      background-color: var(--surface-container-low);
+      color: var(--on-surface-variant);
+    }
+    .band.alt .img-fallback {
+      background-color: var(--background);
+    }
+    .img-fallback.is-visible {
+      display: flex;
+    }
+    .img-fallback-path {
+      display: inline-block;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-size: var(--label-size);
+      font-weight: 500;
+    }
+
+    /* Chips */
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-size: var(--label-size);
+      font-weight: 500;
+    }
+    .chip-neutral {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    /* Body prose measure */
+    .prose-measure {
+      max-width: 65ch;
+      margin-inline: auto;
+      text-align: left;
+      color: var(--on-surface);
+    }
+    .prose-measure p {
+      margin: 0 0 var(--space-md);
+    }
+    .prose-measure p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Section 1: Hero */
+    .hero-band {
+      padding-top: var(--space-xl);
+      padding-bottom: var(--space-2xl);
+    }
+    .hero-message-tile {
+      margin-top: var(--space-xl);
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+    .hero-message-copy h2 {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      line-height: 1.4;
+      margin: 0 0 var(--space-md);
+      color: var(--on-surface);
+    }
+    .hero-message-copy p {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 58ch;
+    }
+    .hero-kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+
+    /* Section 2: 3 Specialized Fields */
+    .fields-overview-tile {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      gap: var(--space-xl);
+      align-items: center;
+      margin-bottom: var(--space-xl);
+    }
+    .fields-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+    .field-card {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .field-card h3 {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      margin: 0;
+      letter-spacing: var(--headline-tracking);
+      color: var(--on-surface);
+    }
+    .field-catch {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--primary);
+      margin: 0;
+    }
+    .field-desc {
+      margin: 0;
+      color: var(--on-surface-variant);
+      flex-grow: 1;
+    }
+    .field-schematic {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .band.alt .field-schematic {
+      background-color: var(--surface-container-low);
+    }
+
+    /* Section 3: 4-Year Curriculum */
+    .curriculum-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+    }
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .seg-control {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      padding: var(--space-xs);
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+    }
+    .seg-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-lg);
+      border: 0;
+      border-radius: var(--rounded);
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+    .seg-btn:hover {
+      color: var(--on-surface);
+    }
+    .seg-btn.is-active {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-weight: 600;
+      box-shadow: var(--tile-shadow-hover);
+    }
+    .year-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .year-card {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      padding: var(--space-lg);
+    }
+    .year-num {
+      font-family: var(--font-figure);
+      font-size: clamp(1.75rem, 1.4rem + 1vw, 2.25rem);
+      font-weight: 700;
+      letter-spacing: var(--figure-tracking);
+      color: var(--primary);
+      line-height: 1;
+    }
+    .year-stage {
+      font-weight: 700;
+      font-size: var(--body-size);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .subject-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .subject-item {
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-md);
+      font-size: var(--label-size);
+      color: var(--on-surface);
+      background-color: var(--background);
+      transition: background-color var(--dur-short) var(--ease-out), opacity var(--dur-short) var(--ease-out);
+    }
+    .band.alt .subject-item {
+      background-color: var(--surface-container-low);
+    }
+    .subject-item.is-highlighted {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 600;
+    }
+    .subject-item.is-dimmed {
+      opacity: 0.42;
+    }
+
+    /* Section 4: Unit Program */
+    .split-feature {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+    .step-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .step-tile {
+      padding: var(--space-lg);
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: start;
+    }
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2.25rem;
+      height: 2.25rem;
+      border-radius: var(--rounded);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-figure);
+      font-weight: 700;
+      font-size: var(--label-size);
+    }
+    .step-tile h3 {
+      margin: 0 0 var(--space-xs);
+      font-size: var(--body-size);
+      font-weight: 700;
+    }
+    .step-tile p {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+    }
+
+    /* Section 5: Licenses & Support */
+    .license-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+    .license-card {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .license-card h3 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+    }
+    .license-detail {
+      margin: 0;
+      color: var(--on-surface-variant);
+    }
+    .support-subgrid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+
+    /* Section 6: 16 Laboratories */
+    .lab-groups-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+    .lab-group-card {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .lab-group-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .lab-group-header h3 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+    }
+    .lab-count {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--primary);
+    }
+    .lab-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .lab-pill {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-md);
+      background-color: var(--surface-container-low);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface);
+      transition: background-color var(--dur-short) var(--ease-out), opacity var(--dur-short) var(--ease-out);
+    }
+    .band:not(.alt) .lab-pill {
+      background-color: var(--background);
+    }
+    .lab-pill.is-matched {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 600;
+    }
+
+    .lab-link {
+      color: var(--primary-color, #0056b3); /* 学科のテーマカラーに合わせる */
+      text-decoration: none; /* 通常時は下線を消す場合 */
+      font-weight: 500;
+      transition: opacity 0.2s ease, text-decoration 0.2s ease;
+    }
+    .lab-link:hover {
+      text-decoration: underline; /* マウスオーバーで下線を表示 */
+      opacity: 0.8; /* ほんのり透明にして押せることを伝える */
+    }
+
+    /* Section 7: Student Activities */
+    .award-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: var(--space-md);
+    }
+    .award-item {
+      padding: var(--space-lg);
+      border-radius: var(--rounded-lg);
+      background-color: var(--background);
+      display: flex;
+      gap: var(--space-md);
+      align-items: flex-start;
+    }
+    .award-icon {
+      flex-shrink: 0;
+      width: 2.25rem;
+      height: 2.25rem;
+      border-radius: var(--rounded);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .award-item h3 {
+      margin: 0 0 var(--space-xs);
+      font-size: var(--body-size);
+      font-weight: 700;
+    }
+    .award-item p {
+      margin: 0;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Section 8: Career & Employment */
+    .career-top-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+    .kpi-pair {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .chart-wrap {
+      position: relative;
+      width: 100%;
+      min-height: 260px;
+      margin-top: var(--space-md);
+    }
+    .company-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+    }
+    .company-chip {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-md);
+      background-color: var(--background);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .band:not(.alt) .company-chip {
+      background-color: var(--surface-container-low);
+    }
+    .company-sector {
+      font-size: 0.72rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Section 9: University Info & Access */
+    .access-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+    .info-rows {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .info-row {
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .info-row:last-child {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+    .info-label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .info-value {
+      font-size: var(--body-size);
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    /* Footer */
+    .site-footer {
+      padding-block: var(--space-xl);
+      background-color: var(--background);
+      border-top: 1px solid var(--outline-variant);
+      text-align: center;
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+    }
+
+    /* Scroll reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px) scale(0.985);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Responsive layout */
+    @media (max-width: 960px) {
+      .hero-message-tile,
+      .fields-overview-tile,
+      .split-feature,
+      .career-top-grid,
+      .access-grid {
+        grid-template-columns: 1fr;
+      }
+      .fields-grid {
+        grid-template-columns: 1fr;
+      }
+      .year-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .license-grid,
+      .support-subgrid,
+      .lab-groups-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding-inline: var(--space-md);
+      }
+      .band {
+        padding-block: var(--space-xl);
+      }
+      .tile {
+        padding: var(--space-lg);
+      }
+      .hero-kpi-strip,
+      .year-grid,
+      .kpi-pair {
+        grid-template-columns: 1fr;
+      }
+      .nav-pills {
+        gap: var(--space-xs);
+      }
+      .nav-pill {
+        padding: var(--space-xs) var(--space-sm);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-mark">
+        <span class="brand-univ">神奈川工科大学 工学部</span>
+        <span class="brand-dept">電気電子情報工学科</span>
+      </div>
+      <nav class="nav-pills" aria-label="ページ内ナビゲーション">
+        <a class="nav-pill" href="#sec-fields">3つの分野</a>
+        <a class="nav-pill" href="#sec-curriculum">4年間の学び</a>
+        <a class="nav-pill" href="#sec-unit">ユニット</a>
+        <a class="nav-pill" href="#sec-licenses">資格・支援</a>
+        <a class="nav-pill" href="#sec-labs">16研究室</a>
+        <a class="nav-pill" href="#sec-activity">学生の活躍</a>
+        <a class="nav-pill" href="#sec-career">就職実績</a>
+        <a class="nav-pill" href="#sec-access">アクセス</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. 学科のビジョン・メッセージ -->
+    <section id="sec-vision" class="band hero-band">
+      <div class="container">
+        <div class="headline-stack">
+          <span class="eyebrow">工学部 電気電子情報工学科</span>
+          <h1>未来を切り拓く技術を、<br>ものづくりの感動から。</h1>
+          <p class="lede">暮らしと社会、未来を支える技術を学ぶ</p>
+          <div class="action-row">
+            <a class="btn-primary" href="#sec-fields">3つの専門分野を見る</a>
+            <a class="link-more" href="#sec-labs">全16研究室を探す</a>
+          </div>
+        </div>
+
+        <div class="media-frame ratio-wide reveal">
+          <img src="img/0_topimage.png" alt="神奈川工科大学 工学部 電気電子情報工学科 キャンパス・実験風景" onerror="handleImgError(this)">
+          <div class="img-fallback" aria-hidden="true">
+            <span class="img-fallback-path">img/01_hero.png</span>
+            <span>ヒーロービジュアル（キャンパス・実験風景イメージ）</span>
+          </div>
+        </div>
+
+        <div class="tile hero-message-tile reveal">
+          <div class="hero-message-copy">
+            <h2>「まだ将来が決まっていなくてもいい。ここで、未来につながる力を身につけよう！」</h2>
+            <p>AI、半導体、エネルギー、国家資格。どれもバラバラではありません。すべてが“未来を支える技術”です。まだ将来が決まっていない人も、すでに夢がある人も。電気電子情報工学科で、未来を動かす力を手に入れよう。</p>
+          </div>
+          <div class="hero-kpi-strip">
+            <div class="tile figure" style="background-color: var(--background);">
+              <div class="fig-label">2024・2025年度 就職率</div>
+              <div class="fig-value">100<span class="fig-unit">%</span></div>
+              <div class="fig-caption">希望者全員決定</div>
+            </div>
+            <div class="tile figure" style="background-color: var(--background);">
+              <div class="fig-label">専門研究室数</div>
+              <div class="fig-value">16<span class="fig-unit">室</span></div>
+              <div class="fig-caption">産業から生活技術まで</div>
+            </div>
+            <div class="tile figure" style="background-color: var(--background);">
+              <div class="fig-label">学びの柱</div>
+              <div class="fig-value">3<span class="fig-unit">分野</span></div>
+              <div class="fig-caption">AI・半導体・エネルギー</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 学びの3つの専門分野 -->
+    <section id="sec-fields" class="band alt">
+      <div class="container">
+        <div class="headline-stack reveal">
+          <span class="eyebrow">02 / 学びの3つの専門分野</span>
+          <h2>現代社会と次世代産業を支える<br>3つの専門領域を横断して学ぶ</h2>
+          <p class="lede">情報通信・AI、半導体デバイス、そして環境・エネルギー。産業界から高い期待が寄せられる最先端分野へ。</p>
+        </div>
+
+        <div class="tile fields-overview-tile reveal">
+          <div class="prose-measure">
+            <p>人々の暮らしや産業の根幹を支える情報通信技術、スマートフォンやパソコンをはじめとして自動車やロボットなど先進的なものづくりに欠かせない半導体や電子デバイス。世界の大きな課題であるエネルギーや電力機器などを中心として、電気電子情報技術は現代社会に欠かせない技術のひとつです。</p>
+            <p>人工知能や次世代コンピュータといった最先端技術にも携わる将来性に満ちた領域で学んだ人材には、ありとあらゆる分野の産業界から高い期待が寄せられています。</p>
+            <div class="chip-row" style="margin-top: var(--space-md);">
+              <span class="chip">情報・AI・ロボット</span>
+              <span class="chip">電子・半導体・通信</span>
+              <span class="chip">電気・エネルギー</span>
+            </div>
+          </div>
+          <div class="media-frame">
+            <img src="img/1_1_study_fields.png" alt="学びの3つの専門分野統合図（情報・AI・ロボット／電子・半導体・通信／電気・エネルギー）" onerror="handleImgError(this)">
+            <div class="img-fallback" aria-hidden="true">
+              <span class="img-fallback-path">img/02_3fields.png</span>
+              <span>3つの専門分野統合図</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="fields-grid">
+          <!-- 分野1 -->
+          <article class="tile field-card reveal">
+            <h3>1. 情報・AI・ロボット</h3>
+            <p class="field-desc"><strong>AIとロボットで、未来の暮らしをデザインする。</strong>スマート家電、自動運転、ホームロボットなど、プログラミングやロボット制御を通して「未来の便利」を自分の手でつくる力を身につけます。</p>
+          
+            <div class="media-frame ratio-4x3">
+              <img src="img/2_1_ai_lobot.png" alt="情報・AI・ロボット ロボット実験風景" onerror="handleImgError(this)">
+              <div class="img-fallback" aria-hidden="true">
+                <span class="img-fallback-path">img/2_2_field_ai_lobot.png</span>
+                <span>ロボット実験風景</span>
+              </div>
+            </div>
+            </article>
+
+          <!-- 分野2 -->
+          <article class="tile field-card reveal">
+            <h3>2. 電子・半導体・通信</h3>
+            <p class="field-desc"><strong>半導体と通信で、社会の“心臓部”をつくる。</strong>スマホ、インターネット、AIを支える半導体と通信技術、Beyond 5Gや量子技術など、未来社会の基盤をつくる技術を学びます。</p>
+            <div class="media-frame ratio-4x3">
+              <img src="img/2_2_semicon.png" alt="電子・半導体・通信 クリーンルーム実験風景" onerror="handleImgError(this)">
+              <div class="img-fallback" aria-hidden="true">
+                <span class="img-fallback-path">img/03_field_semicon.png</span>
+                <span>電子・半導体・通信 クリーンルーム実験風景</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 分野3 -->
+          <article class="tile field-card reveal">
+            <h3>3. 電気・エネルギー</h3>
+            <p class="field-desc"><strong>地球を守るエネルギーと、見えない電気の最先端科学。</strong>再生可能エネルギー、電気自動車、宇宙開発、高電圧・プラズマ技術など、カーボンニュートラル時代に欠かせない技術者を育てます。</p>
+            <div class="media-frame ratio-4x3">
+              <img src="img/2_3_energy.png" alt="電気・エネルギー 太陽光パネル屋外実習風景" onerror="handleImgError(this)">
+              <div class="img-fallback" aria-hidden="true">
+                <span class="img-fallback-path">img/04_field_energy.png</span>
+                <span>電気・エネルギー 太陽光パネル屋外実習風景</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 4年間の学びの流れ（カリキュラム体系） -->
+    <section id="sec-curriculum" class="band">
+      <div class="container">
+        <div class="headline-stack reveal">
+          <span class="eyebrow">03 / 4年間の学びの流れ</span>
+          <h2>産業界を支える電気電子情報工学技術者へ！</h2>
+          <p class="lede">基礎から応用、そして卒業研究へ。段階的に専門性を深める体系的な4年間のカリキュラム。</p>
+        </div>
+
+        
+          <div class="tile reveal">
+            <div class="media-frame ratio-wide">
+              <img src="img/3_curriculum.png" alt="4年間の学びのフロー図（カリキュラム体系）" onerror="handleImgError(this)">
+              <div class="img-fallback" aria-hidden="true">
+                <span class="img-fallback-path">img/05_curriculum.png</span>
+                <span>4年間の学びのフロー図</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="filter-bar reveal" role="group" aria-label="分野別関連科目ハイライト">
+          <div class="seg-control">
+            <button type="button" class="seg-btn is-active" onclick="filterCurriculum('all', this)">すべて表示</button>
+            <button type="button" class="seg-btn" onclick="filterCurriculum('ai', this)">情報・AI・ロボット関連</button>
+            <button type="button" class="seg-btn" onclick="filterCurriculum('semi', this)">電子・半導体・通信関連</button>
+            <button type="button" class="seg-btn" onclick="filterCurriculum('energy', this)">電気・エネルギー関連</button>
+          </div>
+        </div>
+        <p class="section-caption" style="font-size: 1rem; color: var(--on-surface-variant, #666); margin-top: 4px;">
+          ※掲載されている科目は各学年における代表的な科目の一例です。
+        </p>
+        <div class="curriculum-split">
+          <div class="year-grid reveal">
+            <article class="tile year-card">
+              <div class="year-num">1年次</div>
+              <h3 class="year-stage">一般教養・専門基礎</h3>
+              <ul class="subject-list">
+                <li class="subject-item" data-field="semi energy">基礎電気回路</li>
+                <li class="subject-item" data-field="semi">基礎電子回路</li>
+                <li class="subject-item" data-field="ai">プログラミング入門</li>
+                <li class="subject-item" data-field="ai semi energy">電気電子プロジェクト入門</li>
+                <li class="subject-item" data-field="ai semi energy">ものづくりプロジェクト</li>
+                <li style="font-size: 0.8em; list-style: none;">  など</li>
+              </ul>
+            </article>
+
+            <article class="tile year-card">
+              <div class="year-num">2年次</div>
+              <h3 class="year-stage">専門基礎から応用へ</h3>
+              <ul class="subject-list">
+                <li class="subject-item" data-field="semi energy">電気電子計測</li>
+                <li class="subject-item" data-field="semi">電子通信工学</li>
+                <li class="subject-item" data-field="energy semi">電気磁気学</li>
+                <li class="subject-item" data-field="semi">半導体工学</li>
+                <li class="subject-item" data-field="energy">環境・エネルギー</li>
+                <li class="subject-item" data-field="ai">組み込み制御技術</li>
+                <li class="subject-item" data-field="ai">C言語</li>
+                <li style="font-size: 0.8em; list-style: none;">  など</li>
+              </ul>
+            </article>
+
+            <article class="tile year-card">
+              <div class="year-num">3年次</div>
+              <h3 class="year-stage">専門応用・実務志向の学修</h3>
+              <ul class="subject-list">
+                <li class="subject-item" data-field="ai">ロボット家電と制御</li>
+                <li class="subject-item" data-field="semi">光エレクトロニクス</li>
+                <li class="subject-item" data-field="energy">電力システム工学</li>
+                <li class="subject-item" data-field="semi energy">LED照明とデザイン</li>
+                <li class="subject-item" data-field="energy semi">電気電子設計製図</li>
+                <li style="font-size: 0.8em; list-style: none;">  など</li>
+              </ul>
+            </article>
+
+            <article class="tile year-card">
+              <div class="year-num">4年次</div>
+              <h3 class="year-stage">学科学修の集大成</h3>
+              <ul class="subject-list">
+                <li class="subject-item" data-field="ai semi energy">卒業研究</li>
+                <li class="subject-item" data-field="ai semi energy">卒業制作プロジェクト</li>
+                <li style="font-size: 0.8em; list-style: none;">  など</li>
+              </ul>
+            </article>
+          </div>
+
+    </section>
+
+    <!-- 4. 実践力を高める「ユニットプログラム」 -->
+    <section id="sec-unit" class="band alt">
+      <div class="container">
+        <div class="headline-stack reveal">
+          <span class="eyebrow">04 / 実践力を高める「ユニットプログラム」</span>
+          <h2>講義から実践・工作までを一貫して学び、<br>社会で活きる実務スキルを鍛える</h2>
+          <p class="lede">知識を「つくる力」へと変える、各年次で実践する段階的なものづくりプログラム。</p>
+        </div>
+        <div class="tile reveal">
+          <div class="media-frame ratio-4x3">
+            <img src="img/4_unit.png" alt="ユニットプログラム作品・トロフィー獲得" onerror="handleImgError(this)">
+             <div class="img-fallback" aria-hidden="true">
+               <span class="img-fallback-path">img/06_unit.png</span>
+               <span>ユニットプログラム作品・トロフィー獲得</span>
+             </div>
+           </div>
+         </div>
+        <div class="split-feature">
+          <div class="step-stack reveal">
+            <div class="tile step-tile">
+              <span class="step-badge">01</span>
+              <div>
+                <h3>1年次　基礎回路の原理理解</h3>
+                <p>講義で学んだ理論を実験・工作と直結させ、基礎回路の動作原理を手を動かしながら体感的に理解します。また、測定器などの利用方法を習熟し、実験レポートの作成方法やプレゼンテーション方法を学びます</p>
+              </div>
+            </div>
+            <div class="tile step-tile">
+              <span class="step-badge">02</span>
+              <div>
+                <h3>2年次　応用回路の設計・製作・特性評価</h3>
+                <p>段階的に高度な課題へ挑戦し、応用回路の設計から実際の製作、そして測定・特性評価までを一貫して行います。</p>
+              </div>
+            </div>
+            <div class="tile step-tile">
+              <span class="step-badge">03</span>
+              <div>
+                <h3>3年次　技術者としての実務スキル習得</h3>
+                <p>技術情報の調査や報告書の作成、プレゼンテーション、ディスカッションなど、社会で求められるエンジニアの実務力を身につけます。</p>
+              </div>
+            </div>
+          </div>  
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 国家資格・教員免許と学習サポート体制 -->
+    <section id="sec-licenses" class="band">
+      <div class="container">
+        <div class="headline-stack reveal">
+          <span class="eyebrow">05 / 国家資格・教員免許と学習サポート体制</span>
+          <h2>一生使える国家資格の取得と、<br>一人ひとりに寄り添う手厚いサポート</h2>
+          <p class="lede">電気主任技術者の認定校としての体系的カリキュラム、集中講座、教職支援、週2回の質問室を完備。</p>
+        </div>
+
+        <div class="license-grid reveal">
+          <article class="tile license-card">
+            <div class="chip-row">
+              <span class="chip">国家資格 認定校</span>
+              <span class="chip chip-neutral">第一種〜第三種</span>
+            </div>
+            <h3>電気主任技術者</h3>
+            <p class="license-detail">在学中に所定単位を取得すると実務経験に応じて第三種から第一種電気主任技術者資格を申請できる認定校です。体系的な学びで「一生使える専門知識」を身につけます。</p>
+          </article>
+
+          <article class="tile license-card">
+            <div class="chip-row">
+              <span class="chip">集中講座を開講</span>
+              <span class="chip chip-neutral">第一種・第二種</span>
+            </div>
+            <h3>電気工事士</h3>
+            <p class="license-detail">第一種・第二種の資格取得に向け、「電気屋内配線設計」（第二種用）と「高圧電気工事技術」（第一種用）の集中講座を開講しています。</p>
+          </article>
+        </div>
+
+        <div class="tile reveal" style="margin-top: var(--space-lg);">
+          <div class="split-feature">
+            <div>
+              <span class="eyebrow">実技・資格対策</span>
+              <h3 style="font-family: var(--font-headline); font-size: var(--subhead-size); margin: 0 0 var(--space-sm);">講義と実技講習の両輪で資格取得を強力バックアップ</h3>
+              <p style="margin: 0; color: var(--on-surface-variant);">電気工事士の実技試験を見据えた丁寧な実技講習や、認定校ならではの単位修得サポートにより、将来のキャリアに直結する国家資格取得を目指せます。</p>
+            </div>
+            <div class="media-frame ratio-4x3">
+              <img src="img/5_1_shikaku.png" alt="国家資格 実技講習風景" onerror="handleImgError(this)">
+              <div class="img-fallback" aria-hidden="true">
+                <span class="img-fallback-path">img/07_shikaku.png</span>
+                <span>国家資格 実技講習風景</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="support-subgrid reveal">
+          <article class="tile license-card">
+            <div class="chip-row">
+              <span class="chip">教職教育センター支援室</span>
+            </div>
+            <h3>教員免許状</h3>
+            <p class="license-detail">高等学校教諭一種（工業・数学）、中学校教諭一種（技術・数学）が取得可能です。教職教育センター支援室が一人ひとりをサポートします。</p>
+            <div class="chip-row" style="margin-top: auto;">
+              <span class="chip chip-neutral">高校一種（工業・数学）</span>
+              <span class="chip chip-neutral">中学一種（技術・数学）</span>
+            </div>
+          </article>
+
+          <article class="tile license-card">
+            <div class="chip-row">
+              <span class="chip">週2回開講</span>
+            </div>
+            <h3>学習支援「よろず質問室」</h3>
+            <p class="license-detail">専門科目や資格試験、進路などの質問に教員およびTA（大学院生）が親身に対応する「よろず質問室」を週2回開講しています。</p>
+            <div class="media-frame ratio-4x3">
+              <img src="img/5_2_yorozu.png" alt="よろず質問室 学習相談風景" onerror="handleImgError(this)">
+              <div class="img-fallback" aria-hidden="true">
+                <span class="img-fallback-path">img/08_yorozu.png</span>
+                <span>よろず質問室 学習相談風景</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. 研究室紹介（全16研究室・4画像分類） -->
+    <section id="sec-labs" class="band alt">
+      <div class="container">
+        <div class="headline-stack reveal">
+          <span class="eyebrow">06 / 研究室紹介（全16研究室）</span>
+          <h2>多彩な広い研究分野<br>～産業技術から生活技術まで～</h2>
+          <p class="lede">半導体・光・エネルギーから、家電・IoT・ロボティクス・照明工学まで。興味に合わせて選べる全16研究室。</p>
+        </div>
+
+        <div class="lab-groups-grid">
+          <!-- 研究室紹介1 -->
+          <article class="tile lab-group-card reveal">
+            <div class="media-frame ratio-4x3">
+              <img src="img/6_1_lab1.png" alt="研究室紹介１：電気応用・電子デバイス・非線形波動・パワーエレクトロニクス・光機能・ディジタル信号処理" onerror="handleImgError(this)">
+              <div class="img-fallback" aria-hidden="true">
+                <span class="img-fallback-path">img/09_lab1.png</span>
+                <span>研究室紹介１（6研究室）</span>
+              </div>
+            </div>
+            
+            <ul class="lab-list">
+               <li><a href="https://sites.google.com/view/zukeran-lab" target="_blank" rel="noopener noreferrer" class="lab-pill">電気応用研究室</a></li>
+               <li><a href="https://www.kait-ele.jp/laboratory/kudoh/" target="_blank" rel="noopener noreferrer" class="lab-pill">電子デバイス研究室</a></li>
+               <li><a href="https://www.kait-ele.jp/laboratory/narahara/" target="_blank" rel="noopener noreferrer" class="lab-pill">非線形波動工学研究室</a></li>
+               <li><a href="https://kait-ele-itakolab.jp/" target="_blank" rel="noopener noreferrer" class="lab-pill">パワーエレクトロニクス研究室</a></li>
+               <li><a href="https://www.kait-ele.jp/laboratory/naka2/" target="_blank" rel="noopener noreferrer" class="lab-pill">光機能デバイス研究室</a></li>
+               <li><a href="https://www.kait.jp/research/navi/miyata.html" target="_blank" rel="noopener noreferrer" class="lab-pill">ディジタル信号処理研究室</a></li>
+            </ul>
+          </article>
+
+          <!-- 研究室紹介2 -->
+          <article class="tile lab-group-card reveal">
+            <div class="media-frame ratio-4x3">
+              <img src="img/6_2_lab2.png" alt="研究室紹介２：センサと家電・人間情報家電・知能家電・システムエネルギー学" onerror="handleImgError(this)">
+              <div class="img-fallback" aria-hidden="true">
+                <span class="img-fallback-path">img/10_lab2.png</span>
+                <span>研究室紹介２（4研究室）</span>
+              </div>
+            </div>
+            <ul class="lab-list">
+              <li><a href="https://www.kait.jp/research/navi/koh.html" target="_blank" rel="noopener noreferrer" class="lab-pill">センサと家電研究室</a></li>
+              <li><a href="https://www.kait.jp/research/navi/okumura.html" target="_blank" rel="noopener noreferrer" class="lab-pill">人間情報家電研究室</a></li>
+              <li><a href="https://www.kait.jp/research/navi/kanai.html" target="_blank" rel="noopener noreferrer" class="lab-pill">知能家電研究室</a></li>
+              <li><a href="https://www.he.kanagawa-it.ac.jp/~hiroi/" target="_blank" rel="noopener noreferrer" class="lab-pill">システムエネルギー学研究室</a></li>
+            </ul>
+          </article>
+
+          <!-- 研究室紹介3 -->
+          <article class="tile lab-group-card reveal">
+            <div class="media-frame ratio-4x3">
+              <img src="img/6_3_lab3.png" alt="研究室紹介３：モビリティICT・IoTプログラミング・コミュニケーションロボティクス・ユビキタスコンピューティングシステム" onerror="handleImgError(this)">
+              <div class="img-fallback" aria-hidden="true">
+                <span class="img-fallback-path">img/11_lab3.png</span>
+                <span>研究室紹介３（4研究室）</span>
+              </div>
+            </div>
+            <ul class="lab-list">
+               <li><a href="https://www.kait.jp/research/navi/takatori.html" target="_blank" rel="noopener noreferrer" class="lab-pill">モビリティICT研究室</a></li>
+               <li><a href="https://www.sugi-lab.net/" target="_blank" rel="noopener noreferrer" class="lab-pill">IoTプログラミング研究室</a></li>
+               <li><a href="https://www.he.kanagawa-it.ac.jp/~yamazaki/" target="_blank" rel="noopener noreferrer" class="lab-pill">コミュニケーションロボティクス研究室</a></li>
+               <li><a href="https://www.he.kanagawa-it.ac.jp/~abe/" target="_blank" rel="noopener noreferrer" class="lab-pill">ユビキタスコンピューティングシステム研究室</a></li>
+            </ul>
+          </article>
+
+          <!-- 研究室紹介4 -->
+          <article class="tile lab-group-card reveal">
+            <div class="media-frame ratio-4x3">
+              <img src="img/6_4_lab4.png" alt="研究室紹介４：視環境・照明工学" onerror="handleImgError(this)">
+              <div class="img-fallback" aria-hidden="true">
+                <span class="img-fallback-path">img/12_lab4.png</span>
+                <span>研究室紹介４（2研究室）</span>
+              </div>
+            </div>
+            <ul class="lab-list">
+              <li><a href="https://www.kait.jp/research/navi/htakahashi.html" target="_blank" rel="noopener noreferrer" class="lab-pill">視環境研究室</a></li>
+              <li><a href="https://www.kait.jp/research/navi/misu.html" target="_blank" rel="noopener noreferrer" class="lab-pill">照明工学研究室</a></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. 学生の活躍・成果事例 -->
+<section id="sec-activity" class="band">
+  <div class="container">
+    <div class="headline-stack reveal">
+      <span class="eyebrow">07 / 学生の活躍・成果事例</span>
+      <h2>学会・競技大会・展示会で<br>全国・世界レベルの評価を獲得</h2>
+      <p class="lede">日々の研究とものづくりの成果が、国内外の学会表彰やコンテスト受賞というかたちで実を結んでいます。</p>
+    </div>
+
+    <div class="tile reveal">
+      <div class="split-feature">
+        <ul class="award-list">
+          <li class="award-item" style="background-color: var(--background);">
+            <span class="award-icon" aria-hidden="true"><i data-lucide="award" width="18" height="18"></i></span>
+            <div>
+              <h3>電子情報通信学会 優秀研究賞を受賞</h3>
+              <p>専門分野の研究成果が学会にて高く評価されました。</p>
+            </div>
+          </li>
+          <li class="award-item" style="background-color: var(--background);">
+            <span class="award-icon" aria-hidden="true"><i data-lucide="trophy" width="18" height="18"></i></span>
+            <div>
+              <h3>「AIが走らせる自動運転ラジコンカーレース」コンクール・デレガンス賞受賞</h3>
+              <p>AI制御技術とマシンづくりの完成度が評価されました。</p>
+            </div>
+          </li>
+          <li class="award-item" style="background-color: var(--background);">
+            <span class="award-icon" aria-hidden="true"><i data-lucide="globe" width="18" height="18"></i></span>
+            <div>
+              <h3>国際学会での Young Scientist Award 受賞</h3>
+              <p>グローバルな研究舞台において若手研究者として表彰されました。</p>
+            </div>
+          </li>
+          <li class="award-item" style="background-color: var(--background);">
+            <span class="award-icon" aria-hidden="true"><i data-lucide="wrench" width="18" height="18"></i></span>
+            <div>
+              <h3>若年者ものづくり競技大会出場・展示会発表・世界規模イベントでの受賞</h3>
+              <p>学外競技や技術展示の場で実践力を発揮し、多数の成果を上げています。</p>
+            </div>
+          </li>
+        </ul>
+
+        <div class="media-frame ratio-4x3">
+          <img src="img/7_1_activity.png" alt="学生の学会・コンテスト表彰事例" onerror="handleImgError(this)">
+          <div class="img-fallback" aria-hidden="true">
+            <span class="img-fallback-path">img/13_activity.png</span>
+            <span>学生の学会・コンテスト表彰事例</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- OBの声（並列セクション） -->
+    <div class="headline-stack reveal" style="margin-top: var(--space-2xl);">
+      <span class="eyebrow">OBの声</span>
+      <h2>社会で活躍する卒業生の声</h2>
+      <p class="lede">電気電子情報工学科での学びを活かし、社会の第一線で活躍する卒業生（OB）からのメッセージをご覧いただけます。</p>
+    </div>
+
+    <div class="tile reveal" style="text-align: center;">
+      <p style="margin: 0 auto var(--space-lg); max-width: 58ch; color: var(--on-surface-variant);">
+        在学中の研究や学びが現在のキャリアにどのようにつながっているのか、卒業生インタビューページにて詳しく紹介しています。
+      </p>
+      <div class="action-row" style="margin-top: 0;">
+        <a href="https://op.kait.jp/ob/" target="_blank" rel="noopener noreferrer" class="btn-primary">
+          OBの声を見る
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+    <!-- 8. 就職率・主な進路 -->
+    <section id="sec-career" class="band alt">
+      <div class="container">
+        <div class="headline-stack reveal">
+          <span class="eyebrow">08 / 就職率・主な進路</span>
+          <h2>2年連続 就職率 100%<br>日本を代表する技術系企業へ</h2>
+          <p class="lede">確かな専門知識と実践力を備えた卒業生が、インフラ・電機・自動車・通信など幅広い産業界で活躍しています。</p>
+        </div>
+
+        <div class="career-top-grid reveal">
+          <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+            <div class="kpi-pair">
+              <div class="tile figure">
+                <div class="fig-label">2024年度 就職率</div>
+                <div class="fig-value">100<span class="fig-unit">%</span></div>
+                <div class="fig-caption">希望者全員決定</div>
+              </div>
+              <div class="tile figure">
+                <div class="fig-label">2025年度 就職率</div>
+                <div class="fig-value">100<span class="fig-unit">%</span></div>
+                <div class="fig-caption">希望者全員決定</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tile" style="display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-lg);">
+            
+
+            <div>
+              <h3 style="margin: 0 0 var(--space-xs); font-size: var(--subhead-size); font-weight: 700;">主な就職先企業</h3>
+              <p style="margin: 0; font-size: var(--label-size); color: var(--on-surface-variant);">エネルギー・インフラから総合電機、自動車、ICTまで多彩な業界へ（ほか多数）</p>
+              <div class="company-grid">
+                <div class="company-chip"><span>東京電力ホールディングス</span><span class="company-sector">電力</span></div>
+                <div class="company-chip"><span>関電工</span><span class="company-sector">設備</span></div>
+                <div class="company-chip"><span>三菱電機</span><span class="company-sector">電機</span></div>
+                <div class="company-chip"><span>富士通ゼネラル</span><span class="company-sector">電機</span></div>
+                <div class="company-chip"><span>富士電機</span><span class="company-sector">電機</span></div>
+                <div class="company-chip"><span>日産自動車</span><span class="company-sector">自動車</span></div>
+                <div class="company-chip"><span>シャープ</span><span class="company-sector">電機</span></div>
+                <div class="company-chip"><span>ダイキンエアテクノ</span><span class="company-sector">空調・設備</span></div>
+                <div class="company-chip"><span>東京地下鉄</span><span class="company-sector">鉄道</span></div>
+                <div class="company-chip"><span>オムロンフィールドエンジニアリング</span><span class="company-sector">制御・保守</span></div>
+                <div class="company-chip"><span>日立情報通信エンジニアリング</span><span class="company-sector">情報通信</span></div>
+                <div class="company-chip"><span>きんでん</span><span class="company-sector">設備</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. 大学情報・お問い合わせ -->
+    <section id="sec-access" class="band">
+      <div class="container">
+        <div class="headline-stack reveal">
+          <span class="eyebrow">09 / 大学情報・お問い合わせ</span>
+          <h2>神奈川工科大学<br>工学部 電気電子情報工学科</h2>
+          <p class="lede">最新の入試情報・オープンキャンパス・学科紹介は受験生応援サイトにてご案内しています。</p>
+        </div>
+
+        <div class="tile reveal">
+          <div class="info-rows">
+            <div class="info-row">
+              <div class="info-label">所在地</div>
+              <div class="info-value">〒243-0292 神奈川県厚木市下荻野1030</div>
+            </div>
+            <div class="info-row">
+              <div class="info-label">学科名</div>
+              <div class="info-value">神奈川工科大学 工学部 電気電子情報工学科</div>
+            </div>
+            <div class="info-row">
+              <div class="info-label">公式案内</div>
+              <div class="info-value">受験生応援サイト（KAIT検索・www.kait.jp）</div>
+            </div>
+            <div class="action-row" style="justify-content: flex-start; margin-top: var(--space-md);">
+              <a class="btn-primary" href="#sec-vision">ページ先頭へ戻る</a>
+              <a class="link-more" href="#sec-curriculum">カリキュラムを見直す</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p style="margin: 0 0 var(--space-xs);">神奈川工科大学 工学部 電気電子情報工学科（〒243-0292 神奈川県厚木市下荻野1030）</p>
+    </div>
+  </footer>
+
+  <script>
+    function handleImgError(imgEl) {
+      if (!imgEl) return;
+      imgEl.style.display = 'none';
+      const parent = imgEl.parentElement;
+      if (!parent) return;
+      const fallback = parent.querySelector('.img-fallback');
+      if (fallback) fallback.classList.add('is-visible');
+    }
+
+    function filterCurriculum(fieldKey, btnEl) {
+      const container = btnEl ? btnEl.closest('.seg-control') : null;
+      if (container) {
+        container.querySelectorAll('.seg-btn').forEach(function (btn) {
+          btn.classList.remove('is-active');
+        });
+      }
+      if (btnEl) btnEl.classList.add('is-active');
+
+      const items = document.querySelectorAll('#sec-curriculum .subject-item');
+      items.forEach(function (item) {
+        const fields = (item.getAttribute('data-field') || '').split(' ');
+        item.classList.remove('is-highlighted', 'is-dimmed');
+        if (fieldKey === 'all') return;
+        if (fields.indexOf(fieldKey) !== -1) {
+          item.classList.add('is-highlighted');
+        } else {
+          item.classList.add('is-dimmed');
+        }
+      });
+    }
+
+    function filterLabs(groupKey, btnEl) {
+      const container = btnEl ? btnEl.closest('.seg-control') : null;
+      if (container) {
+        container.querySelectorAll('.seg-btn').forEach(function (btn) {
+          btn.classList.remove('is-active');
+        });
+      }
+      if (btnEl) btnEl.classList.add('is-active');
+
+      const cards = document.querySelectorAll('#sec-labs .lab-group-card');
+      cards.forEach(function (card) {
+        const key = card.getAttribute('data-lab-group');
+        const pills = card.querySelectorAll('.lab-pill');
+        card.classList.remove('is-dimmed');
+        pills.forEach(function (pill) {
+          pill.classList.remove('is-matched', 'is-hidden');
+        });
+        if (groupKey === 'all') return;
+        if (key === groupKey) {
+          pills.forEach(function (pill) {
+            pill.classList.add('is-matched');
+          });
+        } else {
+          card.classList.add('is-dimmed');
+          pills.forEach(function (pill) {
+            pill.classList.add('is-hidden');
+          });
+        }
+      });
+    }
+
+    function initRevealObserver() {
+      const revealEls = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        revealEls.forEach(function (el) {
+          el.classList.add('is-visible');
+        });
+        return;
+      }
+      const observer = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.1 }
+      );
+      revealEls.forEach(function (el) {
+        observer.observe(el);
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      if (typeof lucide !== 'undefined' && typeof lucide.createIcons === 'function') {
+        lucide.createIcons();
+      }
+      initRevealObserver();
+      initCareerChart();
+    });
+  </script>
+</body>
+</html>
